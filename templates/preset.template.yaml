@@ -1,0 +1,53 @@
+# Preset: <Preset Name>
+# Signal chain: Guitar -> <Pedal 1> -> <Pedal 2> -> <Amp>
+# Copy this file into presets/<preset-slug>.yaml and fill in your settings.
+
+name: "Preset Name"
+date: "YYYY-MM-DD"
+tags:
+  - tag-one
+  - tag-two
+notes: "Short description of the tone, feel, or musical context."
+knob_format: "clock_face (pedals & amp) / 0-10 (guitar)" # Always quote clock values (e.g., "12:00") and "on"/"off"
+
+guitar:
+  type: "Guitar Model / Configuration"
+  pickup_selector: "middle" # neck | middle | bridge (or 5-way position)
+  controls:
+    neck_volume: 10.0       # 0-10
+    neck_tone: 10.0         # 0-10
+    bridge_volume: 10.0     # 0-10
+    bridge_tone: 10.0       # 0-10
+
+# List pedals in signal-chain order (guitar -> amp)
+pedalboard:
+  - name: "Pedal Name"
+    active: true
+    # Optional fields for multi-mode pedals:
+    # mode: "live"
+    # effect: "effect_name"
+    # toggles:
+    #   switch_name: "position"
+    knobs:
+      level: "12:00"        # Clock-face position (~7:00 min to ~5:00 max)
+      tone: "12:00"
+
+  # Example dual-side pedal (e.g., Strymon Flint)
+  - name: "Dual Pedal Name"
+    side_a:
+      active: false
+    side_b:
+      active: true
+      type_toggle: "mode"
+      knobs:
+        mix: "12:00"
+
+amp:
+  model: "Amp Model"
+  mains: "on"
+  knobs:
+    gain: "12:00"
+    bass: "12:00"
+    treble: "12:00"
+    reverb: "7:00"
+    volume: "9:00"

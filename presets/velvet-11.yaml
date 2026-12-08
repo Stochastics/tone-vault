@@ -1,0 +1,69 @@
+# Preset: Velvet #11
+# Signal chain: Guitar -> Wampler Ego Compressor -> UA Astra Modulation Machine -> Strymon Flint -> Vox AC10C1
+
+name: "Velvet #11"
+date: "2026-12-08"
+tags:
+  - chorus
+  - lydian
+  - sharp-11
+  - muffled
+  - edge-of-breakup
+  - reverb
+notes: "Chorusy, slightly dirty, and muffled with lush 70s reverb. Dialed in for #11 chords."
+knob_format: "clock_face (pedals & amp) / 0-10 (guitar)" # Keep clock values quoted (e.g., "1:30") so YAML parsers treat them as strings
+
+guitar:
+  type: "Semi-Hollow Electric (Dual Humbucker)"
+  pickup_selector: "middle" # Both humbuckers blended
+  controls:
+    neck_volume: 8.5        # Slightly rolled back to smooth out the front end
+    neck_tone: 9.5          # Nearly wide open
+    bridge_volume: 8.5      # Balanced with neck volume
+    bridge_tone: 8.0        # Rolled back slightly to soften bite and add warmth
+
+# Listed in signal-chain order (guitar -> amp)
+pedalboard:
+  - name: "Wampler Ego Compressor"
+    active: true
+    knobs:
+      blend: "1:30"         # Parallel wet/dry blend favoring the compressed signal
+      attack: "12:00"       # Moderate attack to preserve initial pick transient
+      volume: "1:00"        # Slight output push above unity
+      tone: "12:00"         # Neutral EQ
+      sustain: "1:00"       # Moderate compression and sustain
+
+  - name: "Universal Audio Astra Modulation Machine"
+    active: true
+    mode: "live"            # Uses live knob positions rather than a stored preset
+    effect: "chorus_brigade" # Bucket-brigade chorus
+    toggles:
+      ab_mode: "A"          # A/B toggle in position A
+    knobs:
+      speed: "9:30"         # Slow modulation rate
+      depth: "2:30"         # Deep chorus sweep
+      intensity: "11:30"    # Moderate chorus intensity
+      shade: "2:00"         # Secondary knob position
+      shape: "3:00"         # Secondary knob position
+      mode: "1:30"          # Secondary knob position
+
+  - name: "Strymon Flint"
+    tremolo:
+      active: false         # Tremolo bypassed
+    reverb:
+      active: true
+      type_toggle: "70s"    # 70s electronic plate reverb
+      knobs:
+        decay: "3:00"       # Long, lush reverb tail
+        color: "10:30"      # Darker, warmer decay to match the muffled tone
+        mix: "10:30"        # Balanced wet blend that keeps chord voicings clear
+
+amp:
+  model: "Vox AC10C1"
+  mains: "on"
+  knobs:
+    gain: "10:00"           # Mild preamp drive for edge-of-breakup grit
+    bass: "11:30"           # Slightly restrained low end to prevent muddiness
+    treble: "2:00"          # Boosted top end to balance the darker guitar/reverb settings
+    reverb: "7:30"          # Virtually off; relying on the Strymon Flint for reverb
+    volume: "7:30"          # Low master volume (room-level)
